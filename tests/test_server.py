@@ -52,6 +52,12 @@ class ServerTest(unittest.TestCase):
         status, _ = self.post({"customer": "ann", "items": [{"sku": "WIDGET-S", "quantity": 1}], "coupon": "FREE"})
         self.assertEqual(status, 422)
 
+    def test_non_positive_quantity_refused(self):
+        for quantity in (-2, 0):
+            status, _ = self.post({"customer": "x", "items": [{"sku": "WIDGET-S", "quantity": quantity}]})
+            self.assertEqual(status, 422)
+        self.assertEqual(self.store.count(), 0)
+
     def test_list_orders(self):
         for name in ["ann", "bob", "cara"]:
             self.post({"customer": name, "items": [{"sku": "WIDGET-S", "quantity": 1}]})
