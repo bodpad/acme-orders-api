@@ -41,6 +41,13 @@ class StoreTest(unittest.TestCase):
         self.assertEqual(page["pages"], 3)
         self.assertEqual(page["total"], 25)
 
+    def test_pages_cover_all_orders_in_order(self):
+        store = store_with(12)
+        pages = [store.list(page=p, per_page=5)["orders"] for p in (1, 2, 3)]
+        self.assertEqual([len(p) for p in pages], [5, 5, 2])
+        customers = [o["customer"] for p in pages for o in p]
+        self.assertEqual(customers, [f"customer-{i}" for i in range(12)])
+
 
 if __name__ == "__main__":
     unittest.main()
