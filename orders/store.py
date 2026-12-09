@@ -37,7 +37,7 @@ class OrderStore:
 
         subtotal = money.subtotal_cents(items)
         discount = money.discount_cents(subtotal, percent)
-        shipping = money.shipping_cents(subtotal)
+        shipping = money.shipping_cents(subtotal - discount)
         order = {
             "customer": customer,
             "items": [{"sku": i["sku"], "quantity": i["quantity"]} for i in items],
