@@ -42,7 +42,7 @@ class OrderStore:
             "customer": customer,
             "items": [{"sku": i["sku"], "quantity": i["quantity"]} for i in items],
             "coupon": coupon,
-            "tags": set(tags),
+            "tags": sorted(set(tags)),
             "subtotal": subtotal,
             "discount": discount,
             "shipping": shipping,
