@@ -63,7 +63,7 @@ class OrderStore:
     def list(self, page=1, per_page=10):
         ordered = [self._orders[k] for k in sorted(self._orders)]
         pages = math.ceil(len(ordered) / per_page)
-        start = page * per_page
+        start = (page - 1) * per_page
         return {
             "page": page,
             "per_page": per_page,
