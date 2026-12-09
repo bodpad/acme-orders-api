@@ -11,7 +11,7 @@ def subtotal_cents(items):
 
 
 def discount_cents(subtotal, percent):
-    return int(subtotal * percent // 100)
+    return (subtotal * percent + 50) // 100
 
 
 def shipping_cents(amount):

@@ -11,6 +11,13 @@ class MoneyTest(unittest.TestCase):
     def test_ten_percent_of_round_amount(self):
         self.assertEqual(money.discount_cents(10000, 10), 1000)
 
+    def test_discount_rounds_to_nearest_cent(self):
+        self.assertEqual(money.discount_cents(5997, 10), 600)
+        self.assertEqual(money.discount_cents(5994, 10), 599)
+
+    def test_discount_rounds_half_up(self):
+        self.assertEqual(money.discount_cents(5995, 10), 600)
+
     def test_no_coupon_no_discount(self):
         self.assertEqual(money.discount_cents(4321, 0), 0)
 
