@@ -26,6 +26,8 @@ class OrderStore:
                 raise ValidationError("each item needs a sku and a quantity")
             if not isinstance(item["quantity"], int):
                 raise ValidationError("quantity must be a whole number")
+            if item["quantity"] < 1:
+                raise ValidationError("quantity must be at least 1")
             try:
                 catalog.price_of(item["sku"])
             except KeyError as e:
