@@ -6,7 +6,7 @@ PRICES = {
     "WIDGET-L": 2999,
     "WIDGET-XL": 4499,
     "CABLE-USB": 899,
-    "GIFT-WRAP": 4.99,
+    "GIFT-WRAP": 499,
 }
 
 # Coupon code -> percent off the item subtotal.

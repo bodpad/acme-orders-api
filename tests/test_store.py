@@ -21,6 +21,17 @@ class StoreTest(unittest.TestCase):
         order = OrderStore().create("ann", [{"sku": "WIDGET-S", "quantity": 1}])
         self.assertEqual(order["total"], 1299 + 599)
 
+    def test_shipping_uses_subtotal_after_coupon(self):
+        order = OrderStore().create("ann", [{"sku": "WIDGET-L", "quantity": 2}], coupon="VIP25")
+        self.assertEqual(order["discount"], 1500)
+        self.assertEqual(order["shipping"], 599)
+        self.assertEqual(order["total"], 5998 - 1500 + 599)
+
+    def test_gift_wrap_total_is_whole_cents(self):
+        order = OrderStore().create("ann", [{"sku": "GIFT-WRAP", "quantity": 1}])
+        self.assertEqual(order["subtotal"], 499)
+        self.assertEqual(order["total"], 499 + 599)
+
     def test_ids_increase(self):
         store = OrderStore()
         a = store.create("ann", [{"sku": "WIDGET-S", "quantity": 1}])
